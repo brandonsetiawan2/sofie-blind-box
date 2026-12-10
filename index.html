@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sofie's Blind Box</title>
+<meta name="claude:search" content="A personal holiday blind-box game: the player redeems coins, draws capsules from a Christmas side and a Date side, and unlocks ranked, printable sticker gifts with notes. Includes a countdown egg, a sticker gallery by rank, a printable sticker sheet and a shareable gift card image. Looks like a snowy night toy shop with two capsule machines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, tender, a love letter you can play; IDEA: a night-time toy shop with two capsule machines and a sticker book;
+   PICTURE: the machines + a golden egg; COLOUR: pine night, Christmas red, rose pink, gold; rank colours mint/blue/violet/gold/rose;
+   TYPE: Fredoka, Nunito, Caveat for Brandon's handwriting; LAYOUT: one column on phone, sections stacked */
+:root{color-scheme:dark;--bg:#123a2f;--ink:#fdf7ee;--mut:#b9d3c8;--red:#e23b44;--pink:#ff7aa8;--gold:#f2c14e;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#ffffff22 1.4px,transparent 1.6px),radial-gradient(#ffffff14 1px,transparent 1.2px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0}
+button,.btn{font:600 16px Fredoka,sans-serif;border:0;border-radius:999px;min-height:44px;padding:10px 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.go{color:#2a1a00;background:var(--gold);box-shadow:0 4px 0 #b77f1f}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b77f1f}
+.ghost{background:#ffffff18;color:var(--ink);border:1px solid #ffffff30}
+.pinkb{background:var(--pink);color:#3a0718}
+.sec{max-width:760px;margin:0 auto;padding:18px 14px}
+.sec>h2{font-size:24px;text-align:center;margin-bottom:6px}
+.sub{color:var(--mut);text-align:center;margin:0 0 12px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:760px;margin:0 auto;padding:22px 16px 4px;text-align:center}
+.top h1{font-size:clamp(32px,9vw,48px);text-wrap:balance}
+.top p{color:var(--mut);margin:6px 0 0}
+.bar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.chip{display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:6px 14px;font:600 15px Fredoka}
+.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,var(--gold) 55%,#c9902a);box-shadow:inset 0 0 0 2px #b77f1f;flex:none}
+.coin.off{filter:grayscale(1);opacity:.3}
+</style>
+<header class="top">
+  <h1>Sofie's Blind Box</h1>
+  <p>Christmas & birthday 2026 · made by Brandon</p>
+  <div class="bar"><div class="chip" id="coins" aria-live="polite"></div></div>
+</header>
+
+<style>
+.soon{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.soon{grid-template-columns:minmax(0,1fr)}}
+.sc{border-radius:24px;padding:16px;text-align:center;position:relative;overflow:hidden}
+.sc.egg{background:linear-gradient(160deg,#2a1f4f,#0f1a3a);border:2px solid #f2c14e66}
+.sc.mys{background:linear-gradient(160deg,#4a1030,#2a0a1e);border:2px solid #ff6fa366}
+.sc h3{font-size:20px}.sc p{margin:4px 0;color:#e8dcff;font-size:14px}
+.eggsvg{width:150px;height:auto;display:block;margin:6px auto;cursor:pointer;transform-origin:50% 90%;animation:wob var(--w,3s) ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-6deg)}88%{transform:rotate(6deg)}92%{transform:rotate(-4deg)}96%{transform:rotate(3deg)}}
+.cd{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.cd div{background:#ffffff18;border-radius:12px;padding:6px 8px;min-width:52px}
+.cd b{display:block;font:700 22px Fredoka;line-height:1}.cd small{font-size:11px;color:var(--mut)}
+.boxsvg{width:110px;display:block;margin:6px auto;cursor:pointer;animation:wob 4s ease-in-out infinite;transform-origin:50% 90%}
+.ms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.m{text-align:center;padding:6px 4px 10px}
+.m svg{width:100%;max-width:290px;height:auto;display:block;margin:0 auto}
+.m h3{font-size:clamp(17px,4.6vw,22px);margin-top:4px}
+.m .left{color:var(--mut);font-size:13.5px;margin:2px 0 10px}
+.code{display:flex;gap:8px;justify-content:center;margin:6px auto 0;max-width:420px}
+.code input{flex:1;font:16px Nunito;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:var(--ink);padding:10px 16px;min-height:44px;text-transform:uppercase}
+.wait{color:var(--mut);text-align:center;font-size:15px;margin:4px 0 0}
+</style>
+<section class="sec" id="soonSec"><div class="soon" id="soon"></div></section>
+<section class="sec"><h2>Draw a capsule</h2><p class="sub" id="drawSub"></p><div class="ms" id="ms"></div>
+<form class="code" id="cf"><input id="ci" placeholder="Coin code" aria-label="Coin code" autocomplete="off"><button class="go" type="submit">Add coin</button></form></section>
+
+<style>
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.st{width:140px;text-align:center;font-size:13px;line-height:1.25;cursor:pointer;background:none;border:0;color:var(--ink);padding:4px;border-radius:18px;display:block;font-family:Nunito,system-ui,sans-serif;min-height:0}
+.st svg.s{width:124px;height:auto;display:block;margin:0 auto 4px;filter:drop-shadow(0 6px 8px #0007)}
+.st.miss svg.s{filter:grayscale(1) brightness(.55)}
+.st.miss .nm{color:var(--mut)}
+.st .nm{font-weight:800;display:block}
+.st .tg{font:600 12px Fredoka,sans-serif;display:inline-block;padding:2px 8px;border-radius:99px;margin-top:3px;color:#1a1a1a}
+.st .bc{display:block;margin:5px auto 0;width:110px;height:auto}
+.st.sel{background:#f2c14e33;outline:3px solid var(--gold)}
+.tier{margin:18px 0 8px;text-align:center;font:600 18px Fredoka,sans-serif}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.note{background:#ffffff12;border-radius:16px;padding:12px 14px;text-align:center;color:var(--mut);margin:10px auto 0;max-width:520px}
+</style>
+<section class="sec" id="mineSec"><h2>Your draws</h2><p class="sub" id="mineSub"></p><div class="grid" id="mine"></div><div id="pickBar"></div></section>
+<section class="sec"><h2>Already yours</h2><p class="sub">Tap any sticker to read its note</p><div class="grid" id="have"></div></section>
+<section class="sec" id="galSec" hidden><h2>The whole collection</h2><p class="sub">Every sticker, by rank. The bright ones are yours.</p><div id="gal"></div></section>
+<section class="sec"><div class="acts" id="tools"></div><p class="sub" style="margin-top:22px;font-size:13px">Made with love (and a lot of code) by Brandon · 2026</p></section>
+
+<style>
+.ov{position:fixed;inset:0;background:#06140fe8;display:none;overflow-y:auto;z-index:9;padding:18px 14px 50px}
+.ov.on{display:block}
+.card{max-width:460px;margin:0 auto;text-align:center}
+.big{font-size:clamp(26px,7vw,36px);margin:14px 0 6px}
+.hint{color:var(--mut);margin:10px 0}
+.stage{position:relative;width:min(76vw,290px);margin:0 auto}
+.stage svg{width:100%;height:auto;display:block}
+.cn{position:absolute;left:calc(65.6% - 15px);top:46%;width:30px;height:30px;opacity:0}
+.cn.go2{animation:cin .8s ease-in forwards}
+@keyframes cin{0%{opacity:1;transform:translateY(-60px)}70%{opacity:1;transform:translateY(40px) scaleX(.25)}100%{opacity:0;transform:translateY(56px) scaleX(.1)}}
+.hd{transform-box:fill-box;transform-origin:center}.spin .hd{animation:sp 1s ease-in-out}@keyframes sp{to{transform:rotate(360deg)}}
+.cap{position:relative;width:128px;height:128px;margin:6px auto 0;cursor:pointer;animation:dr .7s cubic-bezier(.3,1.4,.6,1) both}
+@keyframes dr{0%{transform:translateY(-120px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.cap i{position:absolute;left:0;width:128px;height:64px;display:block}
+.cap .t{top:0;border-radius:64px 64px 0 0;box-shadow:inset 0 -4px 0 #0002}.cap .bt{bottom:0;border-radius:0 0 64px 64px;background:#fff}
+.cap.op .t{animation:up .55s forwards}.cap.op .bt{animation:dn .55s forwards}
+@keyframes up{to{transform:translate(-40px,-70px) rotate(-35deg);opacity:0}}@keyframes dn{to{transform:translate(30px,40px) rotate(20deg);opacity:0}}
+.rev{position:relative;width:230px;margin:0 auto;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.rev svg.s{width:230px;height:auto;filter:drop-shadow(0 12px 14px #0009)}
+.rev::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(var(--gl,#fff6) ,transparent 65%);z-index:-1;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.12);opacity:.7}}
+@keyframes pop{0%{transform:scale(.2) translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.rank{display:inline-block;font:700 18px Fredoka;padding:6px 16px;border-radius:999px;color:#1a1a1a;margin-top:8px;animation:pop .6s .3s both}
+.paper{background:var(--paper);color:#2b2420;border-radius:6px;padding:18px 20px 16px;margin:16px auto 0;text-align:left;box-shadow:0 12px 30px #0007;background-image:linear-gradient(90deg,transparent 22px,#f6b6c6 22px,#f6b6c6 24px,transparent 24px);animation:pp .6s .5s both}
+@keyframes pp{from{transform:translateY(30px) rotate(-2deg);opacity:0}to{transform:rotate(-.6deg);opacity:1}}
+.paper h3{font-size:23px;color:#1f1a17;padding-left:14px}
+.paper .wh{font-size:14px;color:#7a6a60;margin:4px 0 8px;padding-left:14px}
+.paper p{margin:0 0 8px;padding-left:14px}
+.paper .nt{font:600 23px/1.2 Caveat,cursive;color:#c2185b}
+.paper .lk{padding-left:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.paper a{color:#0d7a5f;font-weight:800}
+.letter{background:var(--paper);color:#2b2420;border-radius:8px;padding:24px 22px;text-align:left;box-shadow:0 12px 30px #0007;animation:pp .6s both}
+.letter p{font:600 22px/1.28 Caveat,cursive;margin:0 0 12px}
+.how{background:#ffffff12;border-radius:20px;padding:18px;text-align:left}
+.how li{margin:0 0 8px}
+.env{width:220px;margin:30px auto 10px;cursor:pointer;display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#2a1a00;font:600 16px Fredoka;padding:12px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;max-width:90vw}
+.toast.on{opacity:1}
+.img{width:100%;border-radius:14px;margin-top:12px;box-shadow:0 10px 30px #0008;background:#fff}
+.cc{background:#fff;color:#222;border-radius:18px;padding:14px;margin:12px 0;text-align:center}
+.cc svg{width:220px;height:auto}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="oc"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ================= EDIT ZONE ================= */
+const LETTER=["Hi cutie pie (aka Sofie pie),",
+"Okay, confession: I was going to make you a simple little card box. Then I thought… no. My girl deserves extra. So instead, I made you this: a digital love letter and your very own blind box draw, built from scratch, just for you.",
+"Everything in here is inspired by your favorite things: blind boxes, stickers, Italian food (so much Italian food), caviar, and all the things we love doing together. Every sticker you unlock is yours to print for your scrapbook, so one day you can flip back and remember our December '26.",
+"This is my last December living in L.A., and honestly, I'm sad. Sad to leave this city, and sad to leave you. You're in New York now, but L.A. has always reminded me of you, and it always will. That's why I'm so happy you flew here with me after Paris instead of going home. You made my last stretch here the best part, so yes, I'm spoiling you a little (a lot). Every gift in here is for us to do together, because I want us both to have a blast before I go.",
+"I love you, and I'm going to miss you so much in Shanghai. Take care of yourself while I'm there, and work hard in New York. Come visit me in China at least once (non-negotiable), and Bali in January, I can't wait. Paris was so fun. Let's make it our November tradition.",
+"Almost two years official, and more than two years of knowing you. You're pretty, you're cute, you're chic, and different in the best way. And you can be such a sweet girl… when you're being nice. Haha jk. (Mostly.)",
+"Know that you are loved. Always stay grateful for life and everything you have. I know you'll do something great one day, and I hope your dream comes true.",
+"I really hope you like your gifts. Have the most blessed birthday and a merry early Christmas, cutie pie.",
+"Now go draw. And no, you can't have all of them.",
+"xoxo (you know exactly what that means, escape room genius)",
+"Brandon"];
+const MB="https://www.maybourne.com/en/hotels/the-maybourne-beverly-hills/experiences?experienceId=";
+const T={1:{n:"Sparkle",s:"★",c:"#6ff0c4"},2:{n:"Rare",s:"★★",c:"#7cc0ff"},3:{n:"Super Rare",s:"★★★",c:"#d39bff"},e:{n:"Epic",s:"♛",c:"#f2c14e"},x:{n:"Secret",s:"✦",c:"#ff7fae"}};
+const W={1:3,2:2,3:1};
+const G=[
+{id:"tea",side:"x",t:1,n:"Festive Afternoon Tea",lb:"Festive Tea",pl:"The Maybourne Beverly Hills",wh:"Dec 12–23 · afternoons",bl:"Holiday tea with seasonal sandwiches, festive sweets and a glass of bubbly.",nt:"If this is your cup of tea…",lk:[["Book",MB+"festive-afternoon-tea-f7fb256b&previous=/"]],bg:"#ffd9e6",ic:"tea"},
+{id:"lawrys",side:"x",t:1,n:"Prime rib & carols at Lawry's",lb:"Lawry's",pl:"Lawry's The Prime Rib, Beverly Hills",wh:"Holiday season",bl:"The classic prime rib dinner, with Christmas carolers singing through the dining room.",nt:"A cozy prime rib dinner and Christmas carols. Taking care of my girl.",lk:[["Lawry's",'https://www.instagram.com/lawrystheprimerib/']],bg:"#ffe2c2",ic:"lawrys"},
+{id:"cocktail",side:"x",t:2,n:"Festive Cocktail & Garnish Masterclass",lb:"Cocktail Class",pl:"The Maybourne Beverly Hills",wh:"Holiday season",bl:"Garnish tricks, flavor balancing and batching tips from the bartenders. Then you drink your homework.",nt:"For the festivities and funtivities.",lk:[["Book",MB+"a-season-of-entertaining-series-festive-cocktail-garnish-masterclass-7219298c&previous=/"]],bg:"#d5f5e3",ic:"cocktail"},
+{id:"apres",side:"x",t:2,n:"Après-Ski Winter Lodge",lb:"Après-Ski",pl:"The Maybourne Beverly Hills",wh:"Through Dec 31",bl:"A cozy lodge under the Beverly Hills lights: seasonal cocktails, alpine bites, melted raclette and chocolate fondue.",nt:"Festive, fun, and raclette. Your favorite.",lk:[["Book",MB+"apres-ski-winter-lodges-de759ca6&previous=/"]],bg:"#e3efff",ic:"apres"},
+{id:"fireice",side:"x",t:3,n:"Fire & Ice: The Journey of Two Bars",lb:"Fire & Ice",pl:"The Maybourne Beverly Hills",wh:"Dec 1–31 · Tue–Sun",bl:"Two winter bars, two moods: one icy and glittering, one warm and fireside.",nt:"Super cool event at two of the more exclusive bars we haven't been to yet, all decorated for the holidays. One of them is the cigar lounge I always talk about.",lk:[["Book",MB+"fire-ice-the-journey-of-two-bars-209d1a5b&previous=/"]],bg:"#ffe0d6",ic:"fireice"},
+{id:"golden",side:"d",t:1,n:"Golden Hour at The Terrace",lb:"Golden Hour",pl:"The Terrace, The Maybourne",wh:"Brunch, your pick of day",bl:"Brunch on the garden terrace by the fountain, in that golden light.",nt:"Love the terrace, and we could get pancakes. This is one of your brunch options.",lk:[["Book",MB+"the-terrace-golden-hour-50-entire-menu-b52a00f2&previous=/"]],bg:"#fff0c2",ic:"golden"},
+{id:"portea",side:"d",t:1,n:"Prêt-à-Portea: The Red Carpet Collection",lb:"Prêt-à-Portea",pl:"The Maybourne Beverly Hills",wh:"Fri–Sun afternoons",bl:"A couture afternoon tea where every pastry is a famous red carpet look.",nt:"Something cute I think you'd like. I wouldn't usually do this, but I'd come with you for this date.",lk:[["Book",MB+"pr-t-portea-the-red-carpet-collection-ddb0ca99&previous=/"]],bg:"#ffe4ef",ic:"portea"},
+{id:"petrossian",side:"d",t:2,n:"Caviar brunch at Petrossian",lb:"Petrossian",pl:"Petrossian Boutique, West Hollywood",wh:"Brunch",bl:"A caviar brunch at the famous Parisian caviar house.",nt:"Caviar brunch? Yes please.",lk:[["Petrossian","https://share.google/J6OxGLezMkko6Sr1G"]],bg:"#dfe6ff",ic:"petrossian"},
+{id:"caviar",side:"d",t:2,n:"Caviar Omakase",lb:"Caviar Omakase",pl:"The Maybourne Bar",wh:"Evenings",bl:"A caviar tasting menu with Champagne at Beverly Hills' only caviar & oyster bar.",nt:"Caviar, since you love it so much.",lk:[["Book","https://www.maybourne.com/en/hotels/the-maybourne-beverly-hills/booking/restaurants-bars?venue=themaybournebar&step=1&noOfGuests=2&category=DINNER"]],bg:"#e9e1ff",ic:"caviar"},
+{id:"takeda",side:"d",t:2,n:"Omakase at Sushi Takeda",lb:"Sushi Takeda",pl:"Little Tokyo",wh:"Dinner",bl:"Edomae-style omakase at Chef Hide Takeda's tiny counter, course by course.",nt:"A really lowkey, iykyk traditional omakase spot that I know you'd love. Omakase date night at a hidden gem.",lk:[["Michelin Guide","https://guide.michelin.com/us/en/california/us-los-angeles/restaurant/sushi-takeda"]],bg:"#ffe6dc",ic:"takeda"},
+{id:"summit",side:"d",t:2,n:"John Summit: CTRL ESCAPE",lb:"John Summit",pl:"L.A. Memorial Coliseum",wh:"Fri Dec 11 or Sat Dec 12",bl:"The arena tour, live in L.A. Big lights, big drops.",nt:"Top of your Spotify Wrapped. Might be our last rave for a while.",lk:[["Tickets","https://seatgeek.com/john-summit-tickets"]],bg:"#e6ddff",ic:"summit",until:Date.UTC(2026,11,13,2)},
+{id:"baldi",side:"d",t:3,n:"Baldi, then sunset at Gemma",lb:"Baldi × Gemma",pl:"Beverly Hills",wh:"Late lunch, then sunset",bl:"Late lunch or early dinner at Baldi, then golden-hour drinks at Gemma at the Waldorf to watch the sun go down.",nt:"Just like we did before. Let's do it again.",lk:[["Baldi","https://www.instagram.com/baldibeverlyhills/"],["Gemma","https://www.instagram.com/gemmabevhills/"]],bg:"#ffe1cc",ic:"baldi"},
+{id:"malibu",side:"d",t:3,n:"A day in Malibu",lb:"Malibu Day",pl:"Malibu → Pacific Palisades",wh:"One whole day",bl:"Shopping at Malibu Country Mart, fresh seafood at Broad Street Oyster, Palisades Village on the way home before the stores close, then dinner at Capo or Muse.",nt:"Capo is our anniversary spot and we loved it. Muse is new and we've been wanting to try it. Your call.",lk:[["Broad Street Oyster","https://www.instagram.com/broadstreetoysterco"],["Capo","https://www.caporestaurant.com/specials"],["Muse","https://www.musesantamonica.com/our-menu-3-1"]],bg:"#d6f3ff",ic:"malibu"}];
+const KEEP=[
+{id:"diamond",t:"e",n:"Your diamond necklace",lb:"Diamond",pl:"Your early birthday gift",wh:"Already on you",bl:"0.30 ct round brilliant · D color · VVS1 · GIA certified.",nt:"Sparkly, just like you. Happy early birthday, cutie pie.",lk:[],bg:"#e6f6ff",ic:"diamond"},
+{id:"facial",t:3,n:"Birthday facial at Spencer's",lb:"Spa Facial",pl:"Spencer's spa",wh:"Your birthday",bl:"A birthday facial, booked and ready.",nt:"Glow up, birthday girl. You deserve to be pampered.",lk:[],bg:"#e8ffe9",ic:"facial"},
+{id:"casino",t:3,n:"$100 casino gift card",lb:"Casino Night",pl:"Las Vegas",wh:"Our Vegas trip",bl:"Your very first time at a casino, with $100 to play.",nt:"I'll teach you everything. Beginner's luck is real.",lk:[],bg:"#ffe3e3",ic:"casino"}];
+const EGG_AT=Date.UTC(2026,11,16,6), SEC_AT=Date.UTC(2026,11,20,6);
+const EPIC="eyJpZCI6ICJlMSIsICJ0IjogImUiLCAibiI6ICJBIG5pZ2h0IGluIHRoZSBQZW50aG91c2UgU3VpdGUiLCAibGIiOiAiUGVudGhvdXNlIFN1aXRlIiwgInBsIjogIkJlbGxhZ2lvIExhcyBWZWdhcyIsICJ3aCI6ICJDaGVjay1pbiBuaWdodCDCtyBEZWMgMTUiLCAiYmwiOiAiU3VycHJpc2UhIEl0IGlzbid0IGEgcmVndWxhciBraW5nIHJvb20uIEl0J3MgdGhlIFBlbnRob3VzZSBTdWl0ZSBhdCB0aGUgQmVsbGFnaW8sIGFsbCBvdXJzIGZvciB5b3VyIGJpcnRoZGF5IG5pZ2h0LiIsICJudCI6ICJJIHRvbGQgeW91IGl0IHdhcyBhIGtpbmcgcm9vbS4gR290Y2hhLiBIYXBweSBiaXJ0aGRheSwgY3V0aWUgcGllLiIsICJsayI6IFtdLCAiYmciOiAiI2ZmZjNjNCIsICJpYyI6ICJlMSJ9", SECRETS="W3siaWQiOiAiczEiLCAidCI6ICJ4IiwgIm4iOiAiWW91ciBiaXJ0aGRheSBjYWtlIiwgImxiIjogIkJpcnRoZGF5IENha2UiLCAicGwiOiAiRnJvbSBCcmFuZG9uIiwgIndoIjogIkRlYyAxOSDCtyB5b3VyIGJpcnRoZGF5IiwgImJsIjogIkEgYmVhdXRpZnVsIGJpcnRoZGF5IGNha2UsIGp1c3QgZm9yIHlvdS4iLCAibnQiOiAiSGFwcHkgMjNyZCBiaXJ0aGRheSwgU29maWUgcGllLiBNYWtlIGEgd2lzaC4iLCAibGsiOiBbXSwgImJnIjogIiNmZmU0ZWYiLCAiaWMiOiAiczEifSwgeyJpZCI6ICJzMiIsICJ0IjogIngiLCAibiI6ICJBIGJvdXF1ZXQgZm9yIHlvdSIsICJsYiI6ICJCb3VxdWV0IiwgInBsIjogIkZyb20gQnJhbmRvbiIsICJ3aCI6ICJEZWMgMTkgwrcgeW91ciBiaXJ0aGRheSIsICJibCI6ICJGcmVzaCBmbG93ZXJzIGZvciB0aGUgYmlydGhkYXkgZ2lybC4iLCAibnQiOiAiUHJldHR5IGZsb3dlcnMgZm9yIG15IHByZXR0eSBnaXJsLiBIYXZlIGEgYmxlc3NlZCBiaXJ0aGRheS4iLCAibGsiOiBbXSwgImJnIjogIiNlOGZmZTkiLCAiaWMiOiAiczIifV0=";
+const COINS={"XOXO-01":1,"STPP-02":2,"PIE-03":3,"LUCKY-04":4};
+/* ================= END EDIT ZONE ================= */
+
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+const K="sofie-gacha-v2",fresh=()=>({v:2,intro:0,coins:[],draws:[],keep:[],locked:0,egg:0,sec:0,twist:0});
+let S=fresh();try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.v===2)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let PREV=false;try{PREV=sessionStorage.getItem("sg-prev")==="1"}catch(e){}
+const now=()=>PREV?Date.UTC(2027,0,1):Date.now();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let EP=null,SC=null;
+const epic=()=>EP||(EP=dec(EPIC)),secs=()=>SC||(SC=dec(SECRETS));
+const ALL=()=>[...G,...KEEP,...(S.egg||now()>=EGG_AT?[epic()]:[]),...(S.sec||now()>=SEC_AT?secs():[])];
+const find=id=>ALL().find(g=>g.id===id);
+const numOf=id=>{const order=["tea","lawrys","cocktail","apres","fireice","golden","portea","petrossian","caviar","takeda","summit","baldi","malibu","diamond","facial","casino","e1","s1","s2"];return "STPP-"+String(order.indexOf(id)+1).padStart(2,"0")};
+const live=g=>!g.until||now()<g.until||S.draws.includes(g.id);
+const pool=side=>G.filter(g=>g.side===side&&!S.draws.includes(g.id)&&live(g));
+const avail=()=>S.coins.length-S.draws.length;
+
+/* ---------- art ---------- */
+const fc=(x,y,s=1)=>`<circle cx="${x-9*s}" cy="${y}" r="${3.3*s}" fill="#2b2b2b"/><circle cx="${x+9*s}" cy="${y}" r="${3.3*s}" fill="#2b2b2b"/><circle cx="${x-8*s}" cy="${y-1.2*s}" r="${1.1*s}" fill="#fff"/><circle cx="${x+10*s}" cy="${y-1.2*s}" r="${1.1*s}" fill="#fff"/><ellipse cx="${x-15*s}" cy="${y+6*s}" rx="${4.5*s}" ry="${2.6*s}" fill="#ff8fa8" opacity=".7"/><ellipse cx="${x+15*s}" cy="${y+6*s}" rx="${4.5*s}" ry="${2.6*s}" fill="#ff8fa8" opacity=".7"/><path d="M${x-4*s} ${y+5*s}Q${x} ${y+9*s} ${x+4*s} ${y+5*s}" stroke="#2b2b2b" stroke-width="${1.8*s}" fill="none" stroke-linecap="round"/>`;
+const spk=(x,y,r,c="#fff")=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"/>`;
+const IC={
+tea:`<path d="M70 36q6-10 0-20M100 34q6-10 0-20M130 36q6-10 0-20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/><ellipse cx="100" cy="128" rx="58" ry="10" fill="#fff"/><path d="M52 60H148L140 112Q136 126 120 126H80Q64 126 60 112Z" fill="#ff9fbf"/><path d="M70 60h10l-2 64h-8zM95 60h10v66h-10zM120 60h10l-4 64h-8z" fill="#ffd1e0"/><path d="M148 70q22 4 14 26-6 10-18 8" stroke="#ff9fbf" stroke-width="9" fill="none"/><path d="M64 52q10-12 22-4q-10 10-22 4zM86 50q12-10 20 2q-12 8-20-2z" fill="#2f8f5b"/><circle cx="86" cy="54" r="5" fill="#e23b44"/>${fc(100,90,1.1)}`,
+lawrys:`<path d="M54 40l6 0 0-14M60 26l12-4v14" stroke="#7a3cff" stroke-width="4" fill="none"/><circle cx="55" cy="41" r="5" fill="#7a3cff"/><circle cx="69" cy="37" r="5" fill="#7a3cff"/><path d="M138 30v18" stroke="#e23b44" stroke-width="4"/><ellipse cx="133" cy="49" rx="6" ry="4.5" fill="#e23b44"/><ellipse cx="100" cy="124" rx="62" ry="12" fill="#fff"/><path d="M44 104Q44 58 100 56Q156 58 156 104Q150 122 100 122Q50 122 44 104Z" fill="#7a3a1c"/><path d="M54 104Q56 68 100 66Q144 68 146 104Q140 116 100 116Q60 116 54 104Z" fill="#ff8f8f"/><path d="M64 100Q68 76 100 74Q132 76 136 100" fill="#ffb3b0"/><path d="M118 52q8-14 20-10-4 12-20 10z" fill="#2f8f5b"/>${fc(100,92,1.1)}`,
+cocktail:`<path d="M48 44H152L100 104Z" fill="#d9f3ff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M60 52H140L100 98Z" fill="#9be7c4"/><path d="M100 104V136M76 140H124" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M132 20L112 70" stroke="#2f8f5b" stroke-width="4"/><path d="M128 30l10-4M124 40l10-4M120 50l10-4M126 26l-8-6M122 36l-8-6M118 46l-8-6" stroke="#2f8f5b" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="60" r="9" fill="#ff8a5c"/>${fc(100,72,.9)}`,
+apres:`<path d="M44 30L150 132M156 30L50 132" stroke="#e23b44" stroke-width="7" stroke-linecap="round"/><path d="M58 80H142L134 124Q130 132 120 132H80Q70 132 66 124Z" fill="#9e2b38"/><ellipse cx="100" cy="80" rx="44" ry="10" fill="#ffd35a"/><path d="M68 82q2 14 8 0M96 84q3 18 9 0M126 82q2 12 7 0" fill="#ffd35a"/><path d="M128 60L150 30" stroke="#8b5a3c" stroke-width="4"/><circle cx="130" cy="58" r="7" fill="#ffe9a8"/>${fc(100,106,1)}`,
+fireice:`<path d="M58 128Q30 110 44 74Q50 90 60 88Q52 56 80 34Q78 62 96 70Q104 98 92 120Q80 132 58 128Z" fill="#ff6a3d"/><path d="M64 124Q52 110 60 94Q66 102 72 100Q70 84 82 74Q84 96 92 102Q94 118 84 124Q74 130 64 124Z" fill="#ffd35a"/><g stroke="#bfeaff" stroke-width="6" stroke-linecap="round"><path d="M138 44V124M104 64L172 104M172 64L104 104"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M138 44l-8 8M138 44l8 8M138 124l-8-8M138 124l8-8"/></g><circle cx="138" cy="84" r="10" fill="#fff"/>${fc(72,104,.8)}`,
+golden:`<circle cx="100" cy="62" r="40" fill="#ffb347"/><g stroke="#ffb347" stroke-width="5" stroke-linecap="round"><path d="M100 10v-0M52 26l6 6M148 26l-6 6M38 62h8M162 62h-8"/></g><ellipse cx="100" cy="132" rx="58" ry="8" fill="#fff"/><ellipse cx="100" cy="122" rx="50" ry="10" fill="#e3a35a"/><ellipse cx="100" cy="114" rx="50" ry="10" fill="#f2c27a"/><ellipse cx="100" cy="104" rx="50" ry="10" fill="#e3a35a"/><ellipse cx="100" cy="96" rx="50" ry="10" fill="#f2c27a"/><path d="M60 96Q100 84 140 96Q138 106 128 104Q124 116 118 104Q100 110 84 104Q78 114 74 104Q64 106 60 96Z" fill="#a2541c"/><rect x="90" y="80" width="20" height="12" rx="3" fill="#fff6c8"/>${fc(100,118,.8)}`,
+portea:`<circle cx="100" cy="36" r="10" fill="#fff"/><path d="M84 46L116 46 124 70H76Z" fill="#ffffff"/><path d="M76 70H124L148 132H52Z" fill="#e8485f"/><path d="M76 70H124L130 86H70Z" fill="#c9304a"/><path d="M84 46Q100 30 116 46" fill="none" stroke="#fff" stroke-width="3"/><path d="M86 72l14 10 14-10-14-6z" fill="#ffd1dc"/><circle cx="100" cy="76" r="4" fill="#fff"/>${fc(100,108,1)}<path d="M150 50l4 10 10 2-8 6 2 10-8-6-8 6 2-10-8-6 10-2z" fill="#f2c14e"/>`,
+petrossian:`<path d="M44 74q4-26 28-30q-8 14 0 26z" fill="#e6b06a"/><path d="M50 72q8-18 22-22" stroke="#b77f2a" stroke-width="3" fill="none"/><ellipse cx="108" cy="108" rx="52" ry="22" fill="#2d4a8a"/><ellipse cx="108" cy="100" rx="52" ry="22" fill="#c9d3e8"/><ellipse cx="108" cy="98" rx="44" ry="16" fill="#1a1a1a"/><g fill="#3a3a3a">${[[90,94],[102,92],[116,94],[128,98],[96,102],[110,100],[122,104],[84,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g><path d="M150 44Q170 50 140 88" stroke="#f5ede0" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="108" cy="58" rx="36" ry="12" fill="#2d4a8a" transform="rotate(-14 108 58)"/>${fc(108,122,.75)}`,
+caviar:`<path d="M126 24H166L156 64Q146 74 136 64Z" fill="#fff6d0" stroke="#fff" stroke-width="3"/><path d="M146 70V110M132 112H160" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="44" r="2.5" fill="#fff"/><circle cx="150" cy="36" r="2" fill="#fff"/><ellipse cx="84" cy="114" rx="46" ry="14" fill="#f2c27a"/><ellipse cx="84" cy="106" rx="44" ry="13" fill="#ffe7b0"/><ellipse cx="84" cy="100" rx="32" ry="10" fill="#fff"/><g fill="#1a1a1a">${[[70,96],[80,94],[90,95],[100,98],[76,102],[86,101],[96,103]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4"/>`).join("")}</g>${fc(84,124,.7)}`,
+takeda:`<ellipse cx="100" cy="126" rx="62" ry="10" fill="#2b2b2b" opacity=".25"/><rect x="46" y="78" width="108" height="50" rx="25" fill="#fff" stroke="#eee" stroke-width="3"/><path d="M40 86Q100 30 160 86Q164 96 150 94H50Q36 96 40 86Z" fill="#ff8a5c"/><path d="M62 82l8-24M86 74l6-26M110 72l4-26M134 78l2-22" stroke="#ffd2bd" stroke-width="5" stroke-linecap="round"/><path d="M150 40L180 20M156 48L186 30" stroke="#8b5a3c" stroke-width="5" stroke-linecap="round"/>${fc(100,108,1)}`,
+summit:`<path d="M48 96Q48 34 100 34T152 96" fill="none" stroke="#2b2b3a" stroke-width="12"/><rect x="34" y="82" width="26" height="44" rx="12" fill="#7cf0c0"/><rect x="140" y="82" width="26" height="44" rx="12" fill="#7cf0c0"/><g stroke-linecap="round" stroke-width="9"><path d="M76 126V100" stroke="#ff4dd8"/><path d="M92 126V82" stroke="#4dd8ff"/><path d="M108 126V92" stroke="#f2c14e"/><path d="M124 126V74" stroke="#ff6a3d"/></g>${spk(100,56,10,"#fff")}`,
+baldi:`<circle cx="100" cy="58" r="34" fill="#ff8a5c"/><path d="M54 68H146" stroke="#ffd35a" stroke-width="4"/><path d="M60 58H140" stroke="#ffd35a" stroke-width="3" opacity=".6"/><path d="M150 30v62M150 30q-16-6-24 6M150 30q16-6 24 6M150 30q-10 4-14 18M150 30q10 4 14 18" stroke="#2f6b4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 88H160Q156 132 100 134Q44 132 40 88Z" fill="#fff"/><path d="M52 90Q70 74 84 90Q98 74 114 90Q130 74 148 90" stroke="#ffd35a" stroke-width="7" fill="none"/><circle cx="92" cy="82" r="7" fill="#e23b44"/><circle cx="114" cy="84" r="6" fill="#e23b44"/><path d="M122 72q10-8 16 0" stroke="#2f8f5b" stroke-width="4" fill="none"/>${fc(100,112,1)}`,
+malibu:`<circle cx="148" cy="44" r="16" fill="#ffd35a"/><path d="M28 104Q46 84 64 104T100 104T136 104T172 104V134H28Z" fill="#4dbbe8"/><path d="M28 116Q46 100 64 116T100 116T136 116T172 116" stroke="#fff" stroke-width="4" fill="none"/><path d="M68 56H120L126 112H62Z" fill="#ff7aa8"/><path d="M80 56Q80 36 94 36Q108 36 108 56" stroke="#c2185b" stroke-width="5" fill="none"/><path d="M134 116Q150 96 170 116Q150 130 134 116Z" fill="#cfc5b8"/><circle cx="152" cy="114" r="5" fill="#fff"/>${fc(94,82,.9)}`,
+diamond:`<path d="M40 30L100 78L160 30" stroke="#f2c14e" stroke-width="4" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M72 84H128L144 102L100 146L56 102Z" fill="#bfeaff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M56 102H144M72 84L86 102L100 84L114 102L128 84M86 102L100 146L114 102" stroke="#fff" stroke-width="2" fill="none"/><circle cx="100" cy="80" r="5" fill="#f2c14e"/>${spk(150,70,10)}${spk(50,128,8)}${spk(156,130,6)}`,
+facial:`<path d="M56 66Q56 30 100 30Q144 30 144 66Z" fill="#fff"/><path d="M56 66Q70 48 100 52Q130 48 144 66" fill="#f3f3f3"/><circle cx="100" cy="94" r="44" fill="#9be7a0"/><circle cx="84" cy="88" r="11" fill="#d8ffc8" stroke="#5cbf6a" stroke-width="3"/><circle cx="116" cy="88" r="11" fill="#d8ffc8" stroke="#5cbf6a" stroke-width="3"/><ellipse cx="72" cy="106" rx="7" ry="4" fill="#ff8fa8" opacity=".7"/><ellipse cx="128" cy="106" rx="7" ry="4" fill="#ff8fa8" opacity=".7"/><path d="M92 112Q100 120 108 112" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>${spk(150,124,9)}${spk(48,124,7)}`,
+casino:`<circle cx="92" cy="92" r="50" fill="#e23b44"/><circle cx="92" cy="92" r="50" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="14 12"/><circle cx="92" cy="92" r="34" fill="#fff"/><text x="92" y="102" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="28" fill="#e23b44">$100</text><rect x="128" y="96" width="38" height="38" rx="8" fill="#fff" stroke="#ddd" stroke-width="2" transform="rotate(14 147 115)"/><circle cx="140" cy="108" r="3.5" fill="#222"/><circle cx="154" cy="122" r="3.5" fill="#222"/><circle cx="147" cy="115" r="3.5" fill="#222"/>`,
+e1:`<path d="M60 40L68 18L84 32L100 12L116 32L132 18L140 40Z" fill="#f2c14e" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><g stroke="#8fdcff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M100 128Q100 70 100 54"/><path d="M84 128Q78 84 64 66"/><path d="M116 128Q122 84 136 66"/><path d="M70 128Q56 98 44 86"/><path d="M130 128Q144 98 156 86"/></g><g fill="#fff"><circle cx="100" cy="50" r="5"/><circle cx="62" cy="62" r="4"/><circle cx="138" cy="62" r="4"/><circle cx="42" cy="82" r="3.5"/><circle cx="158" cy="82" r="3.5"/></g><ellipse cx="100" cy="132" rx="62" ry="10" fill="#3a6bd6"/>${spk(40,34,8)}${spk(162,40,9)}`,
+s1:`<rect x="56" y="98" width="88" height="36" rx="6" fill="#ff9fbf"/><rect x="68" y="70" width="64" height="32" rx="6" fill="#fff"/><path d="M56 104q11 10 22 0t22 0t22 0t22 0" stroke="#fff" stroke-width="5" fill="none"/><path d="M68 76q8 8 16 0t16 0t16 0t16 0" stroke="#ff9fbf" stroke-width="4" fill="none"/><rect x="84" y="44" width="8" height="26" rx="3" fill="#7cc0ff"/><rect x="108" y="44" width="8" height="26" rx="3" fill="#d39bff"/><path d="M88 30q6 8 0 12q-6-4 0-12zM112 30q6 8 0 12q-6-4 0-12z" fill="#ffb347"/><text x="100" y="126" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff">23</text>${spk(42,60,8)}${spk(160,52,9)}`,
+s2:`<path d="M72 92L100 144L128 92Z" fill="#fff3d6" stroke="#f2c14e" stroke-width="3"/><path d="M86 120Q100 108 114 120L106 132H94Z" fill="#ff7aa8"/><circle cx="76" cy="62" r="18" fill="#ff7aa8"/><circle cx="124" cy="62" r="18" fill="#ffb347"/><circle cx="100" cy="46" r="20" fill="#e23b44"/><circle cx="100" cy="80" r="16" fill="#d39bff"/><circle cx="76" cy="62" r="6" fill="#ffd35a"/><circle cx="124" cy="62" r="6" fill="#fff"/><circle cx="100" cy="46" r="7" fill="#ffd35a"/><circle cx="100" cy="80" r="5" fill="#fff"/><path d="M60 84q-8 10 4 14M140 84q8 10-4 14" stroke="#2f8f5b" stroke-width="5" fill="none"/>`};
+function sticker(g){
+  const t=T[g.t];
+  return `<svg class="s" viewBox="0 0 200 214" role="img" aria-label="${esc(g.lb)} sticker"><circle cx="100" cy="98" r="94" fill="#fff"/><circle cx="100" cy="98" r="84" fill="${g.bg}"/><g transform="translate(0,4)">${IC[g.ic]||""}</g><rect x="20" y="162" width="160" height="44" rx="22" fill="#fff"/><rect x="26" y="167" width="148" height="34" rx="17" fill="#2b2240"/><text x="100" y="190" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,Arial,sans-serif" font-weight="600" font-size="${g.lb.length>13?15:17}" fill="#fff">${esc(g.lb)}</text><rect x="66" y="0" width="68" height="24" rx="12" fill="${t.c}" stroke="#fff" stroke-width="3"/><text x="100" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#1a1a1a">${t.s}</text></svg>`;
+}
+function bars(code){let x=0,r="";for(let i=0;i<code.length*3;i++){const c=code.charCodeAt(i%code.length)+i*7,w=1+c%3;if(i%2===0)r+=`<rect x="${x}" y="0" width="${w}" height="22" fill="currentColor"/>`;x+=w+1}return `<svg class="bc" viewBox="0 0 ${x} 32" style="color:var(--ink)">${r}<text x="${x/2}" y="31" text-anchor="middle" font-size="8" font-family="monospace" fill="currentColor">${code}</text></svg>`}
+const M={x:{label:"CHRISTMAS",title:"Christmas",body:"#e23b44",trim:"#2f8f5b",a:"#e23b44",b:"#2f8f5b"},d:{label:"DATE NIGHT",title:"Date night",body:"#ff7aa8",trim:"#f2c14e",a:"#ff7aa8",b:"#c2185b"}};
+function machine(m,n){
+  const c=M[m],P=[[60,110],[84,114],[106,104],[72,92],[96,88],[52,90],[84,70],[64,70]];
+  const caps=P.slice(0,Math.min(n,8)).map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="${i%2?c.a:c.b}"/><path d="M${x-11} ${y}A11 11 0 0 0 ${x+11} ${y}Z" fill="#fff"/>`).join("");
+  const top=m==="x"?`<path d="M28 64Q34 26 80 24Q126 26 132 64Q120 52 108 58Q98 46 86 54Q74 44 62 54Q50 46 40 58Q34 54 28 64Z" fill="#fff"/><path d="M80 4l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f2c14e"/>`:`<path d="M80 30C80 30 66 20 66 12a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 8-14 18-14 18z" fill="#ff4d7d" stroke="#fff" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 160 232" role="img" aria-label="${c.title} capsule machine"><ellipse cx="80" cy="228" rx="64" ry="5" fill="#0005"/><circle cx="80" cy="82" r="58" fill="#ffffff2e" stroke="#fff" stroke-width="4"/>${caps}<ellipse cx="54" cy="58" rx="9" ry="18" transform="rotate(30 54 58)" fill="#ffffff70"/>${top}<rect x="46" y="124" width="68" height="10" fill="${c.trim}"/><rect x="20" y="130" width="120" height="92" rx="16" fill="${c.body}"/><rect x="20" y="130" width="120" height="14" rx="7" fill="#ffffff30"/><rect x="34" y="138" width="92" height="20" rx="10" fill="#fff"/><text x="80" y="152.5" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="${c.body}">${c.label}</text><g class="hd"><circle cx="60" cy="183" r="17" fill="${c.trim}"/><rect x="44" y="179" width="32" height="8" rx="4" fill="#fff"/><circle cx="60" cy="183" r="4" fill="${c.trim}"/></g><rect x="100" y="168" width="10" height="26" rx="4" fill="#1b1b1b"/><rect x="54" y="204" width="52" height="14" rx="7" fill="#0005"/><rect x="26" y="220" width="18" height="8" rx="3" fill="${c.trim}"/><rect x="116" y="220" width="18" height="8" rx="3" fill="${c.trim}"/></svg>`;
+}
+function eggSvg(p){ /* p: 0..1 closeness */
+  const cr=[p>.25?`<path d="M70 92l10 8-6 8 10 6" stroke="#8a5a12" stroke-width="3" fill="none"/>`:"",p>.6?`<path d="M126 70l-10 10 8 6-6 10" stroke="#8a5a12" stroke-width="3" fill="none"/>`:"",p>.9?`<path d="M92 40l8 10 8-8 6 10" stroke="#8a5a12" stroke-width="3" fill="none"/>`:""].join("");
+  return `<defs><radialGradient id="eg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff7d1"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#b9821f"/></radialGradient></defs><ellipse cx="100" cy="182" rx="60" ry="9" fill="#0006"/><g stroke="#8fdcff" stroke-width="3" fill="none" opacity=".7"><path d="M30 180Q26 140 14 126"/><path d="M170 180Q174 140 186 126"/></g><path d="M100 14C146 14 168 90 168 124C168 162 138 184 100 184C62 184 32 162 32 124C32 90 54 14 100 14Z" fill="url(#eg)" stroke="#fff" stroke-width="3"/><path d="M40 120q15-10 30 0t30 0t30 0t30 0" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><path d="M44 140q14 8 28 0t28 0t28 0t28 0" stroke="#e23b44" stroke-width="4" fill="none" opacity=".7"/>${[[70,60],[128,100],[96,150],[56,150],[140,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity=".85"/>`).join("")}${cr}${spk(24,40,10)}${spk(178,60,8)}${spk(160,20,6)}`;
+}
+const giftBox=`<svg class="boxsvg" id="mys" viewBox="0 0 120 120" role="button" aria-label="Mystery gift"><rect x="18" y="50" width="84" height="62" rx="8" fill="#ff7fae"/><rect x="12" y="36" width="96" height="20" rx="6" fill="#ffb3cf"/><rect x="54" y="36" width="12" height="76" fill="#fff"/><path d="M60 36Q40 10 30 24Q30 36 60 36Q80 10 92 24Q92 36 60 36Z" fill="#fff"/><text x="60" y="94" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#fff">?</text></svg>`;
+
+/* ---------- page ---------- */
+const cd=t=>{let s=Math.max(0,Math.floor((t-now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return `<div><b>${d}</b><small>days</small></div><div><b>${h}</b><small>hrs</small></div><div><b>${m}</b><small>min</small></div><div><b>${s}</b><small>sec</small></div>`};
+function soon(){
+  const out=[];
+  if(!S.egg){const ready=now()>=EGG_AT,p=Math.min(1,Math.max(0,1-(EGG_AT-now())/(6*864e5)));
+    out.push(`<div class="sc egg"><h3>${ready?"It's hatching!":"The golden egg"}</h3><svg class="eggsvg" id="egg" style="--w:${ready?".9s":(3.4-2.4*p).toFixed(2)+"s"}" viewBox="0 0 200 196" role="button" aria-label="Golden egg">${eggSvg(ready?1:p)}</svg>${ready?`<button class="go" id="hatch">Tap to hatch</button>`:`<p>♛ Epic tier · hatches <b>Tue Dec 15 · 10pm</b></p><div class="cd" data-cd="${EGG_AT}">${cd(EGG_AT)}</div><p style="margin-top:8px">Check back then. Don't peek early, cutie pie.</p>`}</div>`)}
+  if(!S.sec){const ready=now()>=SEC_AT;
+    out.push(`<div class="sc mys"><h3>${ready?"Something's here!":"Another surprise…"}</h3>${giftBox}${ready?`<button class="pinkb" id="opensec">Open it</button>`:`<p>Unlocks <b>Sat Dec 19 · 10pm</b></p><div class="cd" data-cd="${SEC_AT}">${cd(SEC_AT)}</div><p style="margin-top:8px">Come back on your birthday night.</p>`}</div>`)}
+  $("soon").innerHTML=out.join("");$("soonSec").hidden=!out.length;
+}
+function render(){
+  const a=avail();
+  $("coins").innerHTML=(a>0?Array.from({length:a},()=>'<span class="coin"></span>').join(""):'<span class="coin off"></span>')+` ${a} coin${a===1?"":"s"}`;
+  soon();
+  const full=S.draws.length>=4||S.locked;
+  $("drawSub").textContent=full?"All draws used. Thank you for playing ♥":a>0?"Pick a side and drop your coin in":S.draws.length?"Nice draws! Your stickers are saved below ♥":"Waiting for a coin from Brandon…";
+  $("ms").innerHTML=["x","d"].map(m=>{const n=pool(m).length;return `<div class="m">${machine(m,n)}<h3>${M[m].title}</h3><div class="left">${n} capsule${n===1?"":"s"} inside</div><button class="go" data-m="${m}" ${(!n||a<1||full)?"disabled":""}>Insert coin</button></div>`}).join("");
+  $("cf").hidden=S.coins.length>=4||S.locked;
+  const pick=S.draws.length===4&&!S.locked;
+  $("mineSec").hidden=!S.draws.length;
+  $("mineSub").textContent=S.locked?"Locked in. These are yours!":pick?"Choose your favorite 2. Tap to select.":"Saved to your collection";
+  $("mine").innerHTML=S.draws.map(id=>{const g=find(id),k=S.locked&&!S.keep.includes(id);return stc(g,(k?"miss ":"")+(sel.includes(id)?"sel":""),pick?"pk":"rd")}).join("");
+  $("pickBar").innerHTML=pick?`<div class="acts"><button class="go" id="lock" ${sel.length!==2?"disabled":""}>Lock in my 2 (${sel.length}/2)</button></div>`:"";
+  const have=[...KEEP,...(S.egg?[epic()]:[]),...(S.sec?secs():[])];
+  $("have").innerHTML=have.map(g=>stc(g,"","rd")).join("");
+  $("galSec").hidden=!S.locked;
+  if(S.locked){const owned=new Set([...S.keep,...have.map(g=>g.id)]);const items=ALL().filter(g=>live(g));
+    $("gal").innerHTML=["x","e",3,2,1].map(t=>{const L=items.filter(g=>String(g.t)===String(t));return L.length?`<div class="tier" style="color:${T[t].c}">${T[t].s} ${T[t].n}</div><div class="grid">${L.map(g=>stc(g,owned.has(g.id)?"":"miss","rd",1)).join("")}</div>`:""}).join("")}
+  $("tools").innerHTML=`<button class="ghost" id="rl">Read my letter</button><button class="ghost" id="hw">How it works</button><button class="ghost" id="pr">Print my stickers</button>`+(S.locked?`<button class="go" id="gc">Send Brandon my picks</button>`:"");
+}
+const stc=(g,cls,act,bc)=>`<button class="st ${cls}" data-${act}="${g.id}">${sticker(g)}<span class="nm">${esc(g.n)}</span><span class="tg" style="background:${T[g.t].c}">${T[g.t].s} ${T[g.t].n}</span>${bc?bars(numOf(g.id)):""}</button>`;
+let sel=[];
+setInterval(()=>{document.querySelectorAll("[data-cd]").forEach(e=>{const t=+e.dataset.cd;if(now()>=t){render();return}e.innerHTML=cd(t)})},1000);
+
+/* ---------- overlay helpers ---------- */
+const ov=$("ov"),oc=$("oc");
+const open=h=>{oc.innerHTML=h;ov.classList.add("on");ov.scrollTop=0};
+const close=()=>{ov.classList.remove("on");render();setTimeout(queue,400)};
+const toast=t=>{const x=$("toast");x.textContent=t;x.classList.add("on");clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove("on"),2400)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const paper=g=>`<div class="paper"><h3>${esc(g.n)}</h3><div class="wh">${esc(g.pl)} · ${esc(g.wh)}</div><p>${esc(g.bl)}</p><p class="nt">${esc(g.nt)} — B</p>${g.lk.length?`<div class="lk">${g.lk.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>`:""}</div>`;
+const reveal=(g,btn)=>`<h2 class="big">${g.t==="e"||g.t==="x"?"✨ "+T[g.t].n+"! ✨":"You got…"}</h2><div class="rev" style="--gl:${T[g.t].c}88">${sticker(g)}</div><span class="rank" style="background:${T[g.t].c}">${T[g.t].s} ${T[g.t].n}</span>${paper(g)}<div class="acts">${btn||`<button class="go" id="cl">Yay!</button>`}</div>`;
+
+function letter(again){open(`<div class="letter">${LETTER.map(l=>`<p>${esc(l)}</p>`).join("")}</div><div class="acts"><button class="go" id="${again?"cl":"tohow"}">${again?"Close":"Okay, show me!"}</button></div>`)}
+function envelope(){open(`<h2 class="big">Something came for you, Sofie</h2><p class="hint">Tap the envelope</p><svg id="env" class="env" viewBox="0 0 200 140" role="button" aria-label="Open envelope"><rect x="4" y="20" width="192" height="116" rx="10" fill="#fffaf0"/><path d="M4 30L100 92 196 30" fill="none" stroke="#e8d9c4" stroke-width="3"/><path d="M4 26Q100 -10 196 26L100 88Z" fill="#ffe1ea"/><circle cx="100" cy="72" r="16" fill="#e23b44"/><text x="100" y="77" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#fff">xoxo</text></svg>`)}
+function how(){open(`<h2 class="big">How it works</h2><div class="how"><ul>
+<li><b>Coins come from Brandon.</b> Scan the QR code on a coin, or type its code here.</li>
+<li><b>Any coin works on either side:</b> Christmas or Date night.</li>
+<li><b>Every capsule holds a sticker gift.</b> Each one is one of a kind, so once it's out, it's out.</li>
+<li><b>Ranks:</b> <span style="color:${T[1].c}">★ Sparkle</span> · <span style="color:${T[2].c}">★★ Rare</span> · <span style="color:${T[3].c}">★★★ Super Rare</span> · <span style="color:${T.e.c}">♛ Epic</span>. Rare is harder to get than Sparkle, and Super Rare is the hardest. Good luck!</li>
+<li><b>Surprises unlock on Tue Dec 15 and Sat Dec 19 at 10pm.</b> Come back then.</li>
+<li><b>Every sticker is printable</b> for your scrapbook.</li></ul></div><div class="acts"><button class="go" id="cl">Let's go</button></div>`)}
+
+/* ---------- coins ---------- */
+function redeem(raw,silent){
+  const c=String(raw||"").trim().toUpperCase().replace(/^COIN-/,"");
+  if(!COINS[c]){if(!silent)toast("Hmm, that code doesn't work");return}
+  if(S.coins.includes(c)){toast("That coin was already used");return}
+  if(S.coins.length>=4||S.locked)return;
+  S.coins.push(c);save();
+  if(S.coins.length>=3&&!S.twist)pendingTwist=1;else toast("+1 coin! Go draw");
+  render();setTimeout(queue,300);
+}
+let pendingTwist=0;
+function queue(){
+  if(ov.classList.contains("on"))return;
+  if(!S.intro)return envelope();
+  if(pendingTwist){pendingTwist=0;S.twist=1;save();return open(`<h2 class="big">PLOT TWIST!</h2><div class="coin" style="width:90px;height:90px;margin:20px auto;animation:pop .8s both"></div><p style="font-size:18px">Brandon slipped you <b>bonus coins</b>.</p><p class="hint">Draw up to 4 capsules in total, then choose your <b>favorite 2</b> to keep. The rest will still show up in your collection, so you can see what you missed. Choose wisely 😏</p><div class="acts"><button class="go" id="cl">Let's go</button></div>`)}
+  if(S.draws.length===4&&!S.locked&&!S.pickShown){S.pickShown=1;save();return open(`<h2 class="big">Decision time</h2><p class="hint">You've got 4 stickers. Pick your favorite 2 and lock them in.</p><div class="acts"><button class="go" id="cl">Okay!</button></div>`)}
+}
+$("cf").addEventListener("submit",e=>{e.preventDefault();redeem($("ci").value);$("ci").value=""});
+
+/* ---------- draw ---------- */
+let cur=null;
+function pull(m){if(avail()<1)return toast("You need a coin first");if(!pool(m).length)return toast("This side is empty");cur=m;
+  open(`<h2 class="big">${M[m].title}</h2><div class="stage" id="stg">${machine(m,pool(m).length)}<div class="cn coin" id="cn"></div></div><div id="out"><div class="acts"><button class="go" id="ins">Drop the coin in</button><button class="ghost" id="cl">Not yet</button></div></div>`)}
+let busy=0;
+async function insert(){
+  if(busy)return;const L=pool(cur);if(avail()<1||!L.length)return;busy=1;
+  let r=Math.random()*L.reduce((s,g)=>s+W[g.t],0),g=L[L.length-1];for(const x of L){r-=W[x.t];if(r<0){g=x;break}}
+  S.draws.push(g.id);save();
+  $("out").innerHTML=`<p class="hint">Turning the handle…</p>`;
+  $("cn").classList.add("go2");await wait(700);$("stg").classList.add("spin");await wait(1000);
+  $("out").innerHTML=`<div class="cap" id="cap"><i class="t" style="background:${M[cur].a}"></i><i class="bt"></i></div><p class="hint">Tap the capsule to open it</p>`;
+  $("cap").dataset.g=g.id;busy=0;render();
+}
+async function openCap(id){$("cap").classList.add("op");await wait(500);oc.innerHTML=reveal(find(id))}
+
+/* ---------- egg + secrets ---------- */
+async function hatch(){
+  open(`<h2 class="big">It's time…</h2><svg class="eggsvg" style="--w:.35s;width:200px" viewBox="0 0 200 196">${eggSvg(1)}</svg><p class="hint">Crack, crack…</p>`);
+  await wait(1800);S.egg=1;save();
+  oc.innerHTML=reveal(epic(),`<button class="go" id="cl">I'm screaming</button>`);
+}
+let secI=0;
+async function openSec(){S.sec=1;save();secI=0;showSec()}
+function showSec(){const L=secs();oc.innerHTML=reveal(L[secI],secI<L.length-1?`<button class="go" id="nextsec">There's more…</button>`:`<button class="go" id="cl">Happy birthday ♥</button>`);ov.classList.add("on");ov.scrollTop=0}
+
+/* ---------- images ---------- */
+function toPng(svg,w,h,sc){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=w*sc;c.height=h*sc;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);try{res(c.toDataURL("image/png"))}catch(e){rej(e)}};i.onerror=rej;i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
+const inner=(g,x,y,s)=>sticker(g).replace('<svg class="s"',`<svg x="${x}" y="${y}" width="${s}" height="${s*1.07}"`);
+async function showImg(svg,w,h,sc,name,title,sub){
+  open(`<h2 class="big">${title}</h2><p class="hint">Making it…</p>`);
+  let url;try{url=await toPng(svg,w,h,sc)}catch(e){oc.innerHTML=`<h2 class="big">${title}</h2><p class="hint">Couldn't make the image on this browser. Try a screenshot instead!</p><div class="acts"><button class="go" id="cl">Close</button></div>`;return}
+  oc.innerHTML=`<h2 class="big">${title}</h2><p class="hint">${sub}</p><img class="img" src="${url}" alt="${title}"><div class="acts"><button class="go" id="share">Share</button><a class="btn ghost" href="${url}" download="${name}">Download</a><button class="ghost" id="cl">Close</button></div>`;
+  $("share").onclick=async()=>{try{const b=await (await fetch(url)).blob(),f=new File([b],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title});else toast("Press and hold the image to save it")}catch(e){toast("Press and hold the image to save it")}};
+}
+function giftCard(){
+  const k=S.keep.map(find),xs=[k[0],k[1]];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" width="600" height="820"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe1ea"/><stop offset="1" stop-color="#fff6e0"/></linearGradient></defs><rect width="600" height="820" rx="36" fill="url(#gb)"/><rect x="18" y="18" width="564" height="784" rx="26" fill="none" stroke="#e23b44" stroke-width="3" stroke-dasharray="10 8"/><text x="300" y="92" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="44" fill="#c2185b">Sofie's Gift Card</text><text x="300" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#7a5a60">Christmas &amp; birthday 2026 · from Brandon, with love</text>${inner(xs[0],50,170,240)}${inner(xs[1],310,170,240)}<text x="170" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#2b2240">${esc(xs[0].n.length>26?xs[0].lb:xs[0].n)}</text><text x="430" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#2b2240">${esc(xs[1].n.length>26?xs[1].lb:xs[1].n)}</text><rect x="70" y="500" width="460" height="150" rx="20" fill="#fff"/><text x="300" y="550" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#2b2420">Good for two dates with Brandon.</text><text x="300" y="590" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#2b2420">Redeemable anytime. No expiry. Kisses included.</text><text x="300" y="628" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#7a6a60">${numOf(xs[0].id)} · ${numOf(xs[1].id)}</text><text x="300" y="720" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="40" fill="#e23b44">xoxo</text><text x="300" y="760" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#7a5a60">I picked these, cutie pie ♥</text></svg>`;
+  showImg(svg,600,820,2,"sofie-gift-card.png","Your gift card","Share it with Brandon, or press and hold to save.");
+}
+function printSheet(){
+  const own=[...S.draws.filter(id=>!S.locked||S.keep.includes(id)),...KEEP.map(g=>g.id),...(S.egg?["e1"]:[]),...(S.sec?["s1","s2"]:[])].map(find);
+  const s=230,cols=3,ox=(816-cols*s-2*20)/2;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 1056" width="816" height="1056"><rect width="816" height="1056" fill="#fff"/><text x="408" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#999">Sofie's sticker sheet · December 2026</text>${own.map((g,i)=>inner(g,ox+(i%cols)*(s+20),80+Math.floor(i/cols)*(s*1.07+14),s)).join("")}</svg>`;
+  showImg(svg,816,1056,3,"sofie-stickers.png","Your sticker sheet","Print on letter-size sticker paper at 100% scale.");
+}
+
+/* ---------- Brandon panel (#brandon) ---------- */
+function brandon(){
+  const base=location.href.split("#")[0];
+  open(`<h2 class="big">Brandon only</h2><p class="hint">Screenshot each coin and text it to her. Each one works once.</p><div id="qrs">${Object.keys(COINS).map(c=>`<div class="cc" data-c="${c}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#f2c14e" stroke="#b77f1f" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="4 5"/><text x="60" y="56" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#6b4a0b">COIN ${COINS[c]}</text><text x="60" y="76" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="12" fill="#6b4a0b">${c}</text></svg><div class="q">QR loading…</div><p style="margin:6px 0;font-size:13px;word-break:break-all">${base}#coin-${c.toLowerCase()}</p><button class="ghost" style="color:#222;border-color:#ccc" data-use="${c}">Use on this phone (test)</button></div>`).join("")}</div>
+  <div class="acts"><button class="ghost" id="prev">${PREV?"Turn off":"Turn on"} preview of unlocks</button><button class="ghost" id="rst">Reset this phone</button><button class="go" id="cl">Close</button></div>`);
+  const draw=()=>document.querySelectorAll(".cc").forEach(d=>{const q=qrcode(0,"M");q.addData(base+"#coin-"+d.dataset.c.toLowerCase());q.make();d.querySelector(".q").innerHTML=q.createSvgTag(5,8)});
+  if(window.qrcode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";sc.onload=draw;document.body.appendChild(sc)}
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,#env,#egg,#mys,#cap");if(!b)return;
+  if(b.dataset.m)return pull(b.dataset.m);
+  if(b.dataset.use){redeem(b.dataset.use);return}
+  if(b.dataset.pk){const id=b.dataset.pk;sel=sel.includes(id)?sel.filter(x=>x!==id):sel.length<2?[...sel,id]:sel;if(sel.length===2&&!sel.includes(id))toast("Only 2! Unselect one first");return render()}
+  if(b.dataset.rd)return open(reveal(find(b.dataset.rd)));
+  switch(b.id){
+    case"env":return letter(false);
+    case"tohow":S.intro=1;save();return how();
+    case"rl":return letter(true);
+    case"hw":return how();
+    case"cl":return close();
+    case"ins":return insert();
+    case"cap":return openCap(b.dataset.g);
+    case"egg":case"hatch":if(now()>=EGG_AT&&!S.egg)return hatch();return toast("Not yet! Hatches Dec 15 at 10pm");
+    case"mys":case"opensec":if(now()>=SEC_AT&&!S.sec)return openSec();return toast("Not yet! Come back Dec 19 at 10pm");
+    case"nextsec":secI++;return showSec();
+    case"lock":{if(sel.length!==2)return;const [a,c]=sel.map(find);return open(`<h2 class="big">Lock these in?</h2><div class="grid">${stc(a,"","x")}${stc(c,"","x")}</div><p class="hint">This is final, cutie pie.</p><div class="acts"><button class="go" id="lockyes">Lock them in</button><button class="ghost" id="cl">Let me think</button></div>`)}
+    case"lockyes":S.keep=sel.slice();S.locked=1;save();sel=[];open(`<h2 class="big">Locked in! ♥</h2><p class="hint">Now scroll down to see the whole collection, including what you missed. Then send Brandon your gift card.</p><div class="acts"><button class="go" id="gc">Make my gift card</button><button class="ghost" id="cl">See the collection</button></div>`);return;
+    case"gc":return giftCard();
+    case"pr":return printSheet();
+    case"prev":try{PREV=!PREV;sessionStorage.setItem("sg-prev",PREV?"1":"0")}catch(e){}return brandon();
+    case"rst":try{localStorage.removeItem(K)}catch(e){}S=fresh();sel=[];toast("Reset done");return brandon();
+  }
+});
+
+/* ---------- start ---------- */
+function route(first){
+  const h=decodeURIComponent(location.hash||""),mc=h.match(/coin-([a-z]+-\d+)/i);
+  if(mc){redeem(mc[1],false);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  if(/brandon/i.test(h))brandon();else if(first)queue();
+}
+let taps=0,tt;document.querySelector(".top h1").addEventListener("click",()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2500);if(taps>=5){taps=0;brandon()}});
+window.addEventListener("hashchange",()=>route(false));
+render();route(true);
+}
+</script>
+</body>
+</html>
