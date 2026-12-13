@@ -6,5 +6,6 @@ const sc=[...d.querySelectorAll("script")].map(s=>{const t=s.textContent;s.remov
 document.head.replaceChildren(...[...d.head.childNodes].map(n=>document.importNode(n,true)));
 document.body.replaceChildren(...[...d.body.childNodes].map(n=>document.importNode(n,true)));
 for(const c of sc){const s=document.createElement("script");s.textContent=c;document.body.appendChild(s)}
+const fx=document.createElement("script");fx.src="fx.js?v=1";document.body.appendChild(fx);
 }catch(e){const l=document.getElementById("ld");if(l)l.textContent="Please refresh the page ♥"}})()
 </script></body></html>
